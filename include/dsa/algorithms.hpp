@@ -43,4 +43,21 @@ void insertion_sort(std::vector<T>& values) {
     }
 }
 
+template <typename T>
+void merge_sort(std::vector<T>& values) {
+    if (values.size() < 2) return;
+    std::size_t middle = values.size() / 2;
+    std::vector<T> left(values.begin(), values.begin() + middle);
+    std::vector<T> right(values.begin() + middle, values.end());
+    merge_sort(left);
+    merge_sort(right);
+
+    std::size_t i = 0, j = 0, k = 0;
+    while (i < left.size() && j < right.size()) {
+        values[k++] = (right[j] < left[i]) ? right[j++] : left[i++];
+    }
+    while (i < left.size()) values[k++] = left[i++];
+    while (j < right.size()) values[k++] = right[j++];
+}
+
 }  // namespace dsa
