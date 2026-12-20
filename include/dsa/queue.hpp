@@ -37,6 +37,11 @@ public:
         --size_;
     }
 
+    const T& front() const {
+        if (!head_) throw std::out_of_range("front on an empty Queue");
+        return head_->value;
+    }
+
 private:
     struct Node {
         T value;
