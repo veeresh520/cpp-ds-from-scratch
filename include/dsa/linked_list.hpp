@@ -79,6 +79,11 @@ public:
         head_ = prev;
     }
 
+    template <typename F>
+    void for_each(F visit) const {
+        for (Node* n = head_; n; n = n->next) visit(n->value);
+    }
+
 private:
     struct Node {
         T value;
