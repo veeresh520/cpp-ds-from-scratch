@@ -30,6 +30,17 @@ public:
     std::size_t size() const { return size_; }
     bool empty() const { return size_ == 0; }
 
+    void push_back(const T& value) {
+        Node* node = new Node{value, nullptr};
+        if (tail_) {
+            tail_->next = node;
+        } else {
+            head_ = node;
+        }
+        tail_ = node;
+        ++size_;
+    }
+
 private:
     struct Node {
         T value;
