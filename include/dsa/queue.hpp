@@ -10,6 +10,9 @@ public:
     Queue() = default;
     Queue(const Queue&) = delete;
     Queue& operator=(const Queue&) = delete;
+    ~Queue() {
+        while (!empty()) dequeue();
+    }
 
     void enqueue(const T& value) {
         Node* node = new Node{value, nullptr};
@@ -24,6 +27,15 @@ public:
 
     std::size_t size() const { return size_; }
     bool empty() const { return size_ == 0; }
+
+    void dequeue() {
+        if (!head_) throw std::out_of_range("dequeue on an empty Queue");
+        Node* old_head = head_;
+        head_ = head_->next;
+        if (!head_) tail_ = nullptr;
+        delete old_head;
+        --size_;
+    }
 
 private:
     struct Node {
