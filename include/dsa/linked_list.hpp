@@ -48,6 +48,24 @@ public:
         return false;
     }
 
+    // Removes the first node holding `value`. Returns false if none was found.
+    bool remove(const T& value) {
+        Node* prev = nullptr;
+        for (Node* n = head_; n; prev = n, n = n->next) {
+            if (!(n->value == value)) continue;
+            if (prev) {
+                prev->next = n->next;
+            } else {
+                head_ = n->next;
+            }
+            if (n == tail_) tail_ = prev;
+            delete n;
+            --size_;
+            return true;
+        }
+        return false;
+    }
+
 private:
     struct Node {
         T value;
