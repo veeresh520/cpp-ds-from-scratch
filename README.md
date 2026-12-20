@@ -1,5 +1,7 @@
 # cpp-ds-from-scratch
 
+[![Tests](https://github.com/veeresh520/cpp-ds-from-scratch/actions/workflows/test.yml/badge.svg)](https://github.com/veeresh520/cpp-ds-from-scratch/actions/workflows/test.yml)
+
 Classic data structures and algorithms written from scratch in modern C++ (C++17). Header-only, no dependencies, and every piece has its own tests.
 
 > Work in progress.
