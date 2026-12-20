@@ -25,5 +25,22 @@ int main() {
     a.clear();
     CHECK(a.empty());
 
+
+    dsa::DynamicArray<int> original;
+    for (int i = 0; i < 10; ++i) original.push_back(i);
+
+    dsa::DynamicArray<int> copy(original);
+    copy[0] = 42;
+    CHECK_EQ(original[0], 0);
+    CHECK_EQ(copy.size(), 10u);
+
+    dsa::DynamicArray<int> assigned;
+    assigned = original;
+    CHECK_EQ(assigned[9], 9);
+
+    dsa::DynamicArray<int> moved(std::move(original));
+    CHECK_EQ(moved.size(), 10u);
+    CHECK(original.empty());
+
     return report();
 }
