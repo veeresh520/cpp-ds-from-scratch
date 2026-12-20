@@ -16,3 +16,21 @@ No `make`? Compile and run a single test by hand:
 g++ -std=c++17 -Wall -Wextra -Iinclude -Itests tests/test_stack.cpp -o test_stack
 ./test_stack
 ```
+
+## Example
+
+```cpp
+#include <iostream>
+
+#include "dsa/parentheses.hpp"
+#include "dsa/stack.hpp"
+
+int main() {
+    dsa::Stack<int> s;
+    s.push(1);
+    s.push(2);
+    std::cout << s.top() << "\n";  // 2
+
+    std::cout << std::boolalpha << dsa::is_balanced("{[()]}") << "\n";  // true
+}
+```
