@@ -41,6 +41,13 @@ public:
         ++size_;
     }
 
+    bool contains(const T& value) const {
+        for (Node* n = head_; n; n = n->next) {
+            if (n->value == value) return true;
+        }
+        return false;
+    }
+
 private:
     struct Node {
         T value;
