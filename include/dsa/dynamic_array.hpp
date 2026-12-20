@@ -34,6 +34,13 @@ public:
         return data_[index];
     }
 
+    void pop_back() {
+        if (size_ == 0) throw std::out_of_range("pop_back on an empty DynamicArray");
+        --size_;
+    }
+
+    void clear() { size_ = 0; }
+
 private:
     void grow() {
         std::size_t new_capacity = capacity_ == 0 ? 4 : capacity_ * 2;
