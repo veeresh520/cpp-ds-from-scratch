@@ -22,6 +22,18 @@ public:
         data_[size_++] = value;
     }
 
+    T& operator[](std::size_t index) { return data_[index]; }
+    const T& operator[](std::size_t index) const { return data_[index]; }
+
+    T& at(std::size_t index) {
+        if (index >= size_) throw std::out_of_range("DynamicArray index out of range");
+        return data_[index];
+    }
+    const T& at(std::size_t index) const {
+        if (index >= size_) throw std::out_of_range("DynamicArray index out of range");
+        return data_[index];
+    }
+
 private:
     void grow() {
         std::size_t new_capacity = capacity_ == 0 ? 4 : capacity_ * 2;
