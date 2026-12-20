@@ -66,6 +66,19 @@ public:
         return false;
     }
 
+    void reverse() {
+        Node* prev = nullptr;
+        Node* current = head_;
+        tail_ = head_;
+        while (current) {
+            Node* next = current->next;
+            current->next = prev;
+            prev = current;
+            current = next;
+        }
+        head_ = prev;
+    }
+
 private:
     struct Node {
         T value;
