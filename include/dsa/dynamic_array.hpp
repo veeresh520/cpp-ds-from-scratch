@@ -9,8 +9,22 @@ template <typename T>
 class DynamicArray {
 public:
     DynamicArray() = default;
-    DynamicArray(const DynamicArray&) = delete;
-    DynamicArray& operator=(const DynamicArray&) = delete;
+    DynamicArray(const DynamicArray& other)
+        : data_(other.capacity_ ? new T[other.capacity_] : nullptr),
+          size_(other.size_),
+          capacity_(other.capacity_) {
+        for (std::size_t i = 0; i < size_; ++i) data_[i] = other.data_[i];
+    }
+
+    DynamicArray& operator=(const DynamicArray& other) {
+        if (this != &other) {
+            DynamicArray copy(other);
+            std::swap(data_, copy.data_);
+            std::swap(size_, copy.size_);
+            std::swap(capacity_, copy.capacity_);
+        }
+        return *this;
+    }
     ~DynamicArray() { delete[] data_; }
 
     std::size_t size() const { return size_; }
