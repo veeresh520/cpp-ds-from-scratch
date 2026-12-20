@@ -20,5 +20,17 @@ int main() {
     dsa::insertion_sort(empty);
     CHECK(empty.empty());
 
+
+    CHECK_EQ(dsa::gcd(12, 18), 6LL);
+    CHECK_EQ(dsa::gcd(17, 5), 1LL);
+    CHECK_EQ(dsa::gcd(0, 9), 9LL);
+    CHECK_EQ(dsa::gcd(-8, 12), 4LL);
+
+    std::vector<int> sorted = {1, 3, 5, 7, 9, 11};
+    CHECK_EQ(dsa::binary_search_index(sorted, 7), 3);
+    CHECK_EQ(dsa::binary_search_index(sorted, 1), 0);
+    CHECK_EQ(dsa::binary_search_index(sorted, 11), 5);
+    CHECK_EQ(dsa::binary_search_index(sorted, 4), -1);
+
     return report();
 }
