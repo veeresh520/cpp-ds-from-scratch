@@ -17,7 +17,21 @@ public:
     std::size_t capacity() const { return capacity_; }
     bool empty() const { return size_ == 0; }
 
+    void push_back(const T& value) {
+        if (size_ == capacity_) grow();
+        data_[size_++] = value;
+    }
+
 private:
+    void grow() {
+        std::size_t new_capacity = capacity_ == 0 ? 4 : capacity_ * 2;
+        T* bigger = new T[new_capacity];
+        for (std::size_t i = 0; i < size_; ++i) bigger[i] = std::move(data_[i]);
+        delete[] data_;
+        data_ = bigger;
+        capacity_ = new_capacity;
+    }
+
     T* data_ = nullptr;
     std::size_t size_ = 0;
     std::size_t capacity_ = 0;
