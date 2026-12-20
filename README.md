@@ -34,3 +34,16 @@ int main() {
     std::cout << std::boolalpha << dsa::is_balanced("{[()]}") << "\n";  // true
 }
 ```
+
+## What is inside
+
+| Structure / algorithm | Header | Main operations |
+|---|---|---|
+| DynamicArray | `dynamic_array.hpp` | `push_back` O(1) amortized, `[]` O(1) |
+| Stack | `stack.hpp` | `push`, `pop`, `top` O(1) |
+| Queue | `queue.hpp` | `enqueue`, `dequeue`, `front` O(1) |
+| LinkedList | `linked_list.hpp` | `push_front`, `push_back` O(1), `remove`, `contains` O(n) |
+| MinHeap | `min_heap.hpp` | `push`, `pop` O(log n), `top` O(1) |
+| Sorting | `algorithms.hpp` | insertion sort O(n^2), merge sort O(n log n) |
+| Searching | `algorithms.hpp` | binary search O(log n) |
+| Balanced brackets | `parentheses.hpp` | O(n) with a Stack |
